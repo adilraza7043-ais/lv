@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LV, Please Forgive Me</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(120deg, #ff758c, #ff7eb3, #ffdde1);
+      background-size: 600% 600%;
+      animation: gradientBG 20s ease infinite;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      top: 0; left: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: floatHeart 7s linear infinite;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes floatHeart {
+      0% {transform: translateY(100vh) rotate(-45deg); opacity: 1;}
+      100% {transform: translateY(-100vh) rotate(-45deg); opacity: 0;}
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 30px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-family: 'open sans', cursive;
+      font-size: 4em;
+      margin-bottom: 20px;
+      color: #ffe6f0;
+      animation: slideIn 2s ease forwards;
+    }
+
+    @keyframes slideIn {
+      from {transform: translateY(-50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    .typing-text {
+      font-size: 1.5em;
+      line-height: 2;
+      margin: 15px 0;
+      min-height: 120px;
+      color: #fff;
+    }
+
+    .highlight {
+      color: #ffcccb;
+      font-weight: bold;
+    }
+
+    /* Typing animation */
+    .typed-cursor {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #ffcccb;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h1>LV</h1>
+    <div class="typing-text" id="typing"></div>
+  </div>
+
+  <script>
+    // Lines to display
+    const lines = [
+      "alvira i know mai toxic tha insecure tha.tm bht zada hurt hui ho meere wajah se hamesha..... khuda ke liye uske wajah se mereko maaf krdo",
+      "pehle din m hi qadr pata chal gaya tha 23 din se bs khud ko kos rhe alvira  ... mereko andaza ni tha tmhre nafrat ka ni to sar aankho pr rkhte hamesha",
+      "ab poore tareeke se change ho chuke hai alvira poore tareeke se tmhri nafrat khuda ki kasam andar hi andar kha rhi mereko .",
+      "tbh You are the best girl alive.",
+      "kisiko sorry bole ke liye gifts dia jata pr tmhe wo b dene pe tm mereko negative hi le jati",
+      "khuda ke liye please maaf krdo na alvira pleaseeeee ",
+      "I am nothing without you, LV. My life feels empty without you.",
+      "itni badi saza ni do alvira please itni badi saza ni do .",
+      "please nafrat ni kro merese please mereko maaf krdo , kbi zindagi m wo repeat ni hoga jo b gunah hua merese.",
+      "tmhe khud b ni pta tm kya ho alvuira alfaz b kam par jane hai please merese nafrat ni kro please maaf krdo please ."
+    ];
+
+    const typingElement = document.getElementById("typing");
+    let lineIndex = 0;
+    let charIndex = 0;
+
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        if (charIndex < lines[lineIndex].length) {
+          typingElement.innerHTML += lines[lineIndex][charIndex];
+          charIndex++;
+          setTimeout(typeLine, 50);
+        } else {
+          typingElement.innerHTML += "<br><br>";
+          lineIndex++;
+          charIndex = 0;
+          setTimeout(typeLine, 500);
+        }
+      } else {
+        typingElement.innerHTML += '<span class="typed-cursor">|</span>';
+      }
+    }
+
+    typeLine();
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.width = Math.random() * 20 + 10 + "px";
+      heart.style.height = heart.style.width;
+      heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
